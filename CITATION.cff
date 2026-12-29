@@ -16,7 +16,7 @@ keywords:
   - randomized decision trees
   - Lean 4
 preferred-citation:
-  type: article
+  type: generic
   status: preprint
   title: "Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds"
   authors:
