@@ -1,0 +1,4 @@
+'Research.Query.early_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.sampler_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Research.Query.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.uncap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.hard' depends on axioms: [propext, Classical.choice, Quot.sound]

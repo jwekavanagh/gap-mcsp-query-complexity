@@ -1,0 +1,7 @@
+'Research.Query.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.exact_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.perfect_no_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.accepting_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.perfect_no_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.zero_expected' depends on axioms: [propext, Classical.choice, Quot.sound]

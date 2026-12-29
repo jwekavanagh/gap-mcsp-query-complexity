@@ -1,0 +1,3 @@
+'Research.Query.avg_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.uniform_of_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.iid' depends on axioms: [propext, Classical.choice, Quot.sound]

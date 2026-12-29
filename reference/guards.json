@@ -1,0 +1,352 @@
+{
+  "Loads": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.65,
+    "peak_job_commit_gib": 2.44,
+    "minimum_available_gib": 4.926
+  },
+  "Collisions": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.26,
+    "peak_job_commit_gib": 2.452,
+    "minimum_available_gib": 4.929
+  },
+  "circuits": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 3.15,
+    "peak_job_commit_gib": 0.473,
+    "minimum_available_gib": 6.911
+  },
+  "probe": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.07,
+    "peak_job_commit_gib": 2.453,
+    "minimum_available_gib": 4.85
+  },
+  "Model": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.27,
+    "peak_job_commit_gib": 2.461,
+    "minimum_available_gib": 4.768
+  },
+  "Access": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.24,
+    "peak_job_commit_gib": 2.45,
+    "minimum_available_gib": 4.899
+  },
+  "Assembly": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 7.84,
+    "peak_job_commit_gib": 2.303,
+    "minimum_available_gib": 5.036
+  },
+  "Rounds": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.06,
+    "peak_job_commit_gib": 2.294,
+    "minimum_available_gib": 5.015
+  },
+  "Directed": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.38,
+    "peak_job_commit_gib": 2.441,
+    "minimum_available_gib": 4.852
+  },
+  "Bounds": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.46,
+    "peak_job_commit_gib": 2.449,
+    "minimum_available_gib": 4.796
+  },
+  "Count": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.3,
+    "peak_job_commit_gib": 2.296,
+    "minimum_available_gib": 5.021
+  },
+  "Bank": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.05,
+    "peak_job_commit_gib": 2.297,
+    "minimum_available_gib": 4.87
+  },
+  "Lookup": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.44,
+    "peak_job_commit_gib": 2.451,
+    "minimum_available_gib": 4.803
+  },
+  "Bucket": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.5,
+    "peak_job_commit_gib": 2.455,
+    "minimum_available_gib": 4.799
+  },
+  "Uniform": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.45,
+    "peak_job_commit_gib": 2.455,
+    "minimum_available_gib": 4.739
+  },
+  "Polynomial": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.9,
+    "peak_job_commit_gib": 2.457,
+    "minimum_available_gib": 4.875
+  },
+  "Coordinates": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 7.66,
+    "peak_job_commit_gib": 2.447,
+    "minimum_available_gib": 4.88
+  },
+  "Arithmetic": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.85,
+    "peak_job_commit_gib": 2.449,
+    "minimum_available_gib": 4.867
+  },
+  "Split": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.7,
+    "peak_job_commit_gib": 2.45,
+    "minimum_available_gib": 4.855
+  },
+  "Cap": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.52,
+    "peak_job_commit_gib": 2.455,
+    "minimum_available_gib": 4.807
+  },
+  "Mix": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 11.27,
+    "peak_job_commit_gib": 2.461,
+    "minimum_available_gib": 4.842
+  },
+  "Hidden": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.65,
+    "peak_job_commit_gib": 2.452,
+    "minimum_available_gib": 4.756
+  },
+  "LoadLaw": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.29,
+    "peak_job_commit_gib": 2.454,
+    "minimum_available_gib": 4.85
+  },
+  "Overflow": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.45,
+    "peak_job_commit_gib": 2.453,
+    "minimum_available_gib": 4.816
+  },
+  "Lower": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.67,
+    "peak_job_commit_gib": 2.46,
+    "minimum_available_gib": 4.844
+  },
+  "Physical": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.25,
+    "peak_job_commit_gib": 2.454,
+    "minimum_available_gib": 4.702
+  },
+  "OneSided": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 10.5,
+    "peak_job_commit_gib": 2.467,
+    "minimum_available_gib": 4.8
+  },
+  "Penalty": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.26,
+    "peak_job_commit_gib": 2.47,
+    "minimum_available_gib": 4.825
+  },
+  "Dimensions": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 13.47,
+    "peak_job_commit_gib": 2.481,
+    "minimum_available_gib": 4.689
+  },
+  "BinaryField": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 10.05,
+    "peak_job_commit_gib": 2.875,
+    "minimum_available_gib": 4.411
+  },
+  "Coding": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 11.06,
+    "peak_job_commit_gib": 3.222,
+    "minimum_available_gib": 4.074
+  },
+  "Adaptive": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 12.86,
+    "peak_job_commit_gib": 3.241,
+    "minimum_available_gib": 4.003
+  },
+  "Pairs": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.49,
+    "peak_job_commit_gib": 2.455,
+    "minimum_available_gib": 4.788
+  },
+  "Cells": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 8.87,
+    "peak_job_commit_gib": 2.449,
+    "minimum_available_gib": 4.745
+  },
+  "Concentration": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 11.26,
+    "peak_job_commit_gib": 2.807,
+    "minimum_available_gib": 4.491
+  },
+  "Membership": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 7.44,
+    "peak_job_commit_gib": 2.449,
+    "minimum_available_gib": 4.872
+  },
+  "Repair": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 9.65,
+    "peak_job_commit_gib": 2.793,
+    "minimum_available_gib": 4.47
+  },
+  "Shrink": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 10.26,
+    "peak_job_commit_gib": 2.796,
+    "minimum_available_gib": 4.389
+  },
+  "Dense": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 10.3,
+    "peak_job_commit_gib": 2.791,
+    "minimum_available_gib": 4.4
+  },
+  "Exponents": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 12.66,
+    "peak_job_commit_gib": 3.158,
+    "minimum_available_gib": 3.955
+  },
+  "Retain": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 10.69,
+    "peak_job_commit_gib": 2.801,
+    "minimum_available_gib": 4.324
+  },
+  "FiniteUpper": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 11.47,
+    "peak_job_commit_gib": 3.37,
+    "minimum_available_gib": 3.782
+  },
+  "UpperDimensions": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 12.88,
+    "peak_job_commit_gib": 3.388,
+    "minimum_available_gib": 3.817
+  },
+  "UniformUpper": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 12.05,
+    "peak_job_commit_gib": 3.378,
+    "minimum_available_gib": 3.887
+  },
+  "Tight": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 12.67,
+    "peak_job_commit_gib": 3.51,
+    "minimum_available_gib": 3.764
+  },
+  "Optimum": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 11.86,
+    "peak_job_commit_gib": 3.508,
+    "minimum_available_gib": 3.767
+  },
+  "Rounding": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 18.47,
+    "peak_job_commit_gib": 3.533,
+    "minimum_available_gib": 3.75
+  },
+  "OPS": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 12.18,
+    "peak_job_commit_gib": 3.513,
+    "minimum_available_gib": 3.751
+  },
+  "ZeroError": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 11.87,
+    "peak_job_commit_gib": 3.495,
+    "minimum_available_gib": 3.855
+  },
+  "closure": {
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_seconds": 22.3,
+    "peak_job_commit_gib": 3.511,
+    "minimum_available_gib": 3.749
+  }
+}

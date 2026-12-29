@@ -1,0 +1,25 @@
+Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds
+Copyright 2026 James W. E. Kavanagh
+
+The manuscript (Query.pdf, Query.tex and references.tex) is licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Credit James W. E. Kavanagh, include the title, version and license link,
+retain attribution notices and indicate any changes. See LICENSES/CC-BY-4.0.txt.
+
+The original Lean proofs, scripts, build files, verification records and
+software documentation are distributed under the Apache License, Version 2.0.
+See LICENSE. This package includes and adapts Apache-licensed material from
+the following works by James W. E. Kavanagh, copyright 2026.
+
+Randomized Circuit Lower Bounds for Dense MCSP
+https://github.com/jwekavanagh/randomized-mcsp-circuit-lower-bounds
+The B2 circuit foundation, dependency bootstrap and Lake files are reused.
+The Lake package metadata and selected dependency imports reflect this proof.
+
+Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions
+https://github.com/jwekavanagh/circuit-treewidth-lower-bounds
+The replay and declaration audit tools have been adapted for this module
+inventory, import graph and axiom reports.
+
+External dependencies are fetched separately and retain their own licenses.

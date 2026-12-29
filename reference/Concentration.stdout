@@ -1,0 +1,2 @@
+'Research.Query.small_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.bounded_exp' depends on axioms: [propext, Classical.choice, Quot.sound]

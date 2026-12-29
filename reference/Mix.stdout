@@ -1,0 +1,4 @@
+'Research.Query.avg_bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.fresh_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.mix_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]

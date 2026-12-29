@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={James W. E. Kavanagh},pdftitle={Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\size}{\operatorname{size}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\bits}{\{0,1\}}
+\title{\textbf{Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds}}
+\author{James W. E. Kavanagh}
+\date{\small Preprint 1.0.0 \quad$\cdot$\quad 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many bits of a Boolean truth table must one read to distinguish minimum circuit size at most $L$ from minimum circuit size at least $U$? Let $D=2^n$. For fixed $0<\alpha<\beta<1$ and $2^{\alpha n}\le L<U\le 2^{\beta n}$, we prove that the randomized query complexity at error $1/4$ is $\Theta(DL/U)$. The lower bound holds for adaptive algorithms measured by worst-input expected cost. A nonadaptive algorithm uses $O(DL/U)$ queries on every run, always accepts YES inputs and has NO error at most $2^{-2^{\tau n}}$ for any fixed $0<\tau<\alpha$. In the opposite direction, perfect NO rejection with positive YES success requires $(1-o(1))D$ queries in the worst case. The lower bound hides one marked column per row behind a random partition. The upper bound repairs a partition into samples consistent with small circuits, charging only points in the original colour of each changed group. We formalize the main theorem and its corollaries in Lean~4.
+\end{abstract}
+
+\section{The problem}
+A table can have high circuit complexity even when almost all of its entries vanish. A tester looking for disagreements with a candidate circuit may then need many observations before it sees even one. Conversely, a sample designed to reveal circuit complexity can have a great deal of internal structure. We determine the randomized bit-query complexity of this promise problem, Gap-MCSP, when both size thresholds are exponential in the number of variables.
+
+Write $D=2^n$. A table $x:\bits^n\to\bits$ is accessed by specifying one address and receiving its bit. Write $\size(x)$ for the minimum number of gates in an acyclic circuit with $n$ named inputs, free constants and fanout, arbitrary depth and a single unsigned output wire. Each gate applies one of the sixteen binary Boolean functions to two ordered available wires. The promise has YES set $\size(x)\le L$ and NO set $\size(x)\ge U$, for known integers $L<U$. There is no requirement between the thresholds.
+
+A deterministic algorithm is a decision tree. A randomized algorithm chooses its tree independently of $x$. It is nonadaptive if its list of probes is fixed by its coins. Computation, advice and storage are free. Error is bounded separately on every promised table. We count probes, including repeats. Caching can remove repeats without affecting answers. Worst-case cost bounds every run, while expected cost takes the maximum over promised inputs of the expectation over coins. We write $R$ for the infimum under the indicated conventions. Finite trees and finite mixtures suffice after caching, since at fixed arity there are finitely many trees without repeated probes. For almost surely terminating procedures one may fix the coins simultaneously on the finite promise and extend unreachable branches arbitrarily.
+
+\begin{theorem}\label{main}
+Fix $0<\tau<\alpha<\beta<1$. Uniformly for all sufficiently large $n$ and integers
+$2^{\alpha n}\le L<U\le 2^{\beta n}$,
+\[
+ R^{\rm exp}_{\rm ad}(1/4)
+ \ \ge\ c_0\,DL/U,\qquad
+ R^{\rm worst}_{\rm nonad}(2^{-2^{\tau n}})
+ \ \le\ C_0\,DL/U
+\]
+for positive constants depending only on the three exponents. The nonadaptive algorithm always accepts YES. In particular all four combinations of adaptivity and cost convention have order $DL/U$ at error $1/4$.
+\end{theorem}
+
+\begin{corollary}\label{ops}
+Fix $0<\gamma<1$ and $c>0$. Put $H=2^{\gamma n}$, $L=\lfloor H/(cn)\rfloor$ and $U=\lceil H\rceil$ or $\lfloor H\rfloor+1$. All four costs at error $1/4$ are $\Theta_{\gamma,c}(D/n)$.
+\end{corollary}
+\begin{proof}
+Take $\tau=\gamma/4$, $\alpha=\gamma/2$ and $\beta=(1+\gamma)/2$. Eventually the endpoints are in range and $L/U\sim 1/(cn)$. The two NO conventions differ precisely when $H$ is integral.
+\end{proof}
+
+\subsection{Which side may err?}
+Theorem~\ref{main} allows doubly exponentially small error on NO while accepting every YES input. Even this small error matters. Reversing the protected side changes the answer by a factor of order $U/L$.
+
+\begin{corollary}\label{direction}
+In the range of Theorem~\ref{main}, suppose every NO input must be rejected with probability one, and every YES input must be accepted with probability at least $p$, for fixed $0<p\le1$. With or without adaptivity the optimal worst-case cost is $(1+o(1))D$ and the optimal worst-input expected cost is $(p+o(1))D$. In particular the expected leading constant is $3/4$ at YES error $1/4$, and $1$ for zero error. With perfect YES acceptance and NO error at most $1/4$, both costs are $\Theta_{\alpha,\beta}(DL/U)$.
+\end{corollary}
+\begin{proof}
+Pad a shorter circuit to $U$ gates by introducing unused gates before it. Describing the output and the ordered gates in topological order bounds the number of functions of size at most $U$ by
+\begin{equation}\label{count}
+ C_U=(n+U+2)\,[16(n+U+2)^2]^U .
+\end{equation}
+For $n\ge2$ and $1\le U\le 2^n$, we have $n+U+2\le2^{n+2}$, hence $\log C_U\le 8nU$, with binary logarithms.
+
+Since the NO set is finite, with probability one the chosen deterministic tree rejects every NO input simultaneously. Fix such a tree. If a path accepts after reading $h$ distinct addresses, all $2^{D-h}$ completions of the observed bits follow the same path, even with adaptive stopping and repeated queries. None is a NO input. Some completions could lie in the gap, which is why the count uses $U$. Thus $h\ge D-8nU$. Every YES input incurs this cost with probability at least $p$, so its expected cost is at least $p(D-8nU)$. The zero table is a YES input. For the upper bounds, reject without reading with probability $1-p$, and otherwise read the entire table and decide exactly. This procedure is nonadaptive and costs $pD$ in expectation.
+
+The relative loss $8nU/D\le8n2^{-(1-\beta)n}$ tends uniformly to zero. For the opposite direction take $\tau=\alpha/2$ in Theorem~\ref{main} and use its two-sided lower bound.
+\end{proof}
+
+\subsection{Related work}
+Ben-David and Blais~\cite[Theorem 4.6]{minimax} obtain a hard pair of distributions for any nonconstant partial Boolean function. They relate the squared Hellinger distance of transcript laws to the query costs on the pair and the function's randomized query complexity. Here we construct the laws to determine that complexity. Ambainis et al.~\cite[p.~8]{pointer} use perfect rejection of negatives for their one-sided measure. Corollary~\ref{direction} explains why it is important to specify the direction for this promise.
+
+
+Oliveira, Pich and Santhanam~\cite[Definition 2.4 and Theorem 1.4]{ops} use a strict upper threshold, so the integer second parameter corresponding to our NO set is $U-1$. Their magnification hypothesis requires circuit lower bounds beyond $D^{1+\epsilon}$ for some fixed $\epsilon>0$, a universal gap constant and every sufficiently small positive exponent. Even reading the entire table costs only $D$ queries. Chen et al.~\cite[Theorem 59 and Corollary 61]{beyond} study oracle formulas and families of candidate anti-checkers. Weighted formula size and nesting constraints do not follow from a bound on the number of probes along a path. A tree of depth $q$ can contain $2^q-1$ internal nodes.
+
+Testing for concise representations~\cite[Theorem 29]{testing} includes circuits with unbounded fan-in AND and OR under a distance promise. In this model Bshouty~\cite[Theorem 50]{bshouty} gives an adaptive two-sided tester using $\widetilde O(s^2/\epsilon)$ queries for size $s$ and uniform distance $\epsilon$. In our binary basis, if every small circuit disagrees on an $\epsilon$ fraction, $O(nL/\epsilon)$ independent uniform samples suffice here by counting circuits and taking a union bound. Our hard NO tables have distance $O(U/D)$ from zero. This is only an upper bound on distance from the class. Even assuming distance of order $U/D$, the generic sample estimate before capping at $D$ is of order $nDL/U$.
+
+Cheraghchi et al.~\cite[Lemma 16]{local} use locally computable generators with limited independence for MCSP. Matching $k$-bit marginals exactly also matches every depth-$k$ adaptive transcript, by considering each path. Hoza and Lv~\cite{hoza} give generators against decision trees of bounded size with seed length close to the logarithm of that size. Here the tree has bounded depth and the generated tables must have small physical circuits.
+
+In fact a uniform reference table cannot work at the required depth. On any fixed $q$ distinct addresses the restrictions of all YES tables occupy at most $2^{O(nL)}$ patterns by \eqref{count} with $U$ replaced by $L$. Their total probability under a uniform table is at most $2^{O(nL)-q}$, which vanishes for $q=\Theta(DL/U)$ since $D/(nU)$ grows exponentially. Conditioning the uniform table to NO changes this by at most $C_U/2^D=o(1)$. We instead exploit a sparse encoding. A probe tests equality with one column, and even negative answers can guide the next probe. We control arbitrary transcript events by expanding at positive answers, then compare hidden buckets one at a time. In the reverse direction we test consistency on a structured sample. If consistency is too likely, a small collection of such samples covers almost the entire table and yields a circuit below $U$.
+
+\section{Two elementary circuit constructions}
+All logarithms are binary except $\ln$. We identify powers of two with sets of bit strings of the corresponding length.
+
+\begin{lemma}\label{lookup}
+An arbitrary lookup on $b$ bits with $m$ output bits can be implemented with at most $16m2^b/b$ gates for all sufficiently large $b$.
+\end{lemma}
+\begin{proof}
+Choose $k$ maximal with $2^k\le b/2$. Compute every function of the low $k$ bits by a separate complete multiplexer tree. A selector uses three gates, since $(s,u)\mapsto\neg s\land u$ is a binary mask. The cost is at most $3\cdot 2^k2^{2^k}=o(2^b/b)$. For each output use the high bits to select a precomputed function in at most $3\cdot 2^{b-k}<12\cdot2^b/b$ gates. Outputs here are intermediate wires of a single circuit.
+\end{proof}
+
+\begin{lemma}\label{hash}
+For $1\le k\le D$ and $b\le n$, a random map from $n$ bits to $b$ bits can be sampled with independent uniform evaluations on every set of at most $k$ distinct inputs. Each draw has a circuit of size $O(kn^2)$, also when its $kn$ coefficient bits are supplied on wires.
+\end{lemma}
+\begin{proof}
+Use the field of order $2^n$ in a polynomial basis, evaluate a polynomial of degree below $k$ with independent uniform coefficients and project to $b$ coordinates. On $j\le k$ inputs the first $j$ coefficients give an invertible Vandermonde matrix, even after fixing the others. Horner evaluation uses binary polynomial multiplication followed by a fixed linear reduction. There are $n^2$ products, $O(n^2)$ XORs to collect coefficients and $O(n^2)$ XORs for reduction per step. The irreducible polynomial is fixed at each arity.
+\end{proof}
+
+\section{Adaptive lower bound}
+We give two distributions independent of the algorithm. Under either distribution a row contains exactly one marked column. The YES distribution uses a short description of the column labels. Its hidden partition limits the number of probes that can exploit any one part of this description.
+
+\subsection{Physical size and the promise}
+Set $A=8/(1-\beta)$, $d=\lceil\log(AU)\rceil$, $R=2^d$, $\ell=n-d$ and $Q=2^\ell$. Use the first $d$ bits as a row name and the remaining $\ell$ as a column. Eventually $AU\le R<2AU$ and $\ell\ge (1-\beta)n-O(1)$. In the reference distribution each row independently marks one uniform column. Its $Q^R$ tables are equiprobable, with $R\ell\ge (8-o(1))nU$. The logarithm of \eqref{count} is at most $(2+o(1))nU$. Conditioning on size at least $U$ defines the NO distribution and changes total variation by at most $2^{-4nU}$ eventually. Here total variation is the maximum absolute probability difference over events. Conditioning on an event of probability $1-p$ changes it by $p$.
+
+Put
+\[
+ t=2^{\lfloor\tau n\rfloor},\qquad
+ \lambda=(\alpha-\tau)/128,\qquad
+ B=2^{\lfloor\log(\lambda L/t)\rfloor},\qquad b=\log B.
+\]
+Hash the rows to $B$ buckets by Lemma~\ref{hash} with $k=t$, padding row names with zeros. Independently for each bucket draw a fresh polynomial from the same construction. The marked column of a row is the $\ell$-bit projection of its bucket polynomial evaluated on the padded row name. This is the YES distribution.
+
+To implement one draw, evaluate the hash, look up the selected $tn$ coefficient bits, evaluate the selected polynomial and compare with the given column. Since $b\ge(\alpha-\tau)n/2$ eventually, Lemma~\ref{lookup} bounds the lookup by
+\[
+ 16tnB/b\le 32\lambda L/(\alpha-\tau)=L/4.
+\]
+The remaining $O(tn^2+n)$ gates cost $o(L)$. This accounts for the stored randomness for every draw. Conditional on the hash, different buckets are independent and within each bucket any at most $t$ labels are independent uniform columns.
+
+\subsection{A transcript estimate}
+\begin{lemma}\label{probe}
+Consider a single bucket with labels distributed either independently or $t$-wise independently, uniform in both cases. A tree making at most $v$ distinct equality probes on every path has transcript variation at most $\binom vt(2/Q)^t$.
+\end{lemma}
+\begin{proof}
+Cache repeats and label the leaves by any transcript event. Let $m(S,f)$ denote the difference of the two probabilities that all probes in $S$ are positive and the Boolean test $f$ accepts. If $|S|<t$, the difference vanishes for constant $f$. If $|S|=t$, both probabilities are in $[0,Q^{-t}]$ for every $f$. Two distinct positive probes in the same row are incompatible, and otherwise the row names are distinct.
+
+At a subtree of remaining depth $a$ let $S$ be any subset of probes already made on the path, with $k=t-|S|\ge0$. We claim
+\[
+ |m(S,f)|\le {a\choose k}2^k Q^{-t}.
+\]
+Here $f$ runs the subtree on the whole label space. We do not condition the law on reaching this node. At $k=0$ use the boundary estimate, and at a leaf use the constant case for $k>0$. For a fresh probe $i$ with children $f_0,f_1$, expand
+\[
+ m(S,f)=m(S,f_0)+m(S\cup\{i\},f_1)-m(S\cup\{i\},f_0).
+\]
+The triangle inequality and Pascal's identity give the claim by induction, with $\binom ak=0$ for $k>a$. Take $S=\varnothing$ at the root.
+\end{proof}
+
+\subsection{Hiding the bucket loads}
+Set $v=\lfloor tQ/128\rfloor$ and $q=\lfloor Bv/8\rfloor$. Then $q=\Theta(DL/U)$ since $Bt=\Theta(L)$ and $Q=\Theta(D/U)$. First fix a deterministic tree with at most $q$ probes. Supply the reference experiment with an independent hidden hash of the same law. In both experiments stop just before exceeding $v$ distinct probes in any bucket and record overflow.
+
+For a fixed hash replace one bucket at a time. Conditional on all outside labels, outside probes can be simulated without a probe to the current bucket. The cap is then part of the tree, including for tests of its overflow flag. By Lemma~\ref{probe} and the triangle inequality the capped distance is at most
+\[
+ E=B\binom vt(2/Q)^t\le B(2e/128)^t\le B2^{-4t}.
+\]
+The binomial estimate follows from $t!\ge(t/e)^t$, by integrating $\ln x$. Averaging over the hash preserves the bound.
+
+Only under the reference law, fix the entire uncapped path independently of the hash. Give row $i$ weight $u_i$ equal to the number of distinct columns probed there divided by $Q$. For a fixed bucket let $X_i$ be $u_i$ times the indicator of membership. Then $0\le X_i\le1$ and $\mu=\sum_i\E X_i\le q/(BQ)\le t/1024$. Put $j=t/256$, an integer eventually. The sum of $\prod_{a=1}^j X_{i_a}$ over ordered distinct indices has expectation at most $\mu^j$ by $t$-wise independence and expansion of the power. If the bucket overflows then $\sum_i X_i>t/128$. After any prefix of fewer than $j$ distinct indices the remaining sum exceeds $t/256$. Extending prefixes successively therefore bounds the product sum below by $(t/256)^j$. Markov's inequality and a union bound give reference overflow probability at most $B4^{-j}$.
+
+The capped comparison increases this probability by at most $E$ under YES. For any event compare its nonoverflow part under the capped laws and add the two overflow probabilities. After conditioning the reference distribution to obtain NO, the resulting transcript distance is at most
+\[
+ \eta_n=2E+2B4^{-j}+2^{-4nU}=o(1).
+\]
+The bound is uniform in the tree, since $\log B\le n$ and $t$ grows exponentially. Independent algorithm coins can be included by averaging conditional event differences.
+
+\paragraph{Stopping and cost.}
+Truncate an arbitrary algorithm after $q$ probes, recording whether it has already accepted. At pointwise error $\epsilon$ this event has NO probability at most $\epsilon$ and thus YES probability at most $\epsilon+\eta_n$. Its eventual YES acceptance probability is at least $1-\epsilon$. Hence the YES average cost is at least $q(1-2\epsilon-\eta_n)$. Some YES input has at least this expected cost. The same reasoning with rejection applies on NO. Taking $\epsilon=1/4$ proves the lower bound.
+
+\section{Nonadaptive upper bound}
+The algorithm tests whether its observed bits extend to \emph{any} size-$L$ circuit on the original domain. Enumeration is allowed. The issue is how to choose the sample so that frequent consistency forces a small circuit for the entire table.
+
+\subsection{A bound on collisions}
+\begin{lemma}\label{pairs}
+Let $h$ be a $2k$-wise independent uniform hash to $m$ cells. For a fixed set $W$ of $w\ge m$ addresses, except with probability at most $2^{-k}$ one can delete at most $2k$ points so that the remaining cell counts $u_c$ satisfy $\sum_c u_c^2\le 3w^2/m$.
+\end{lemma}
+\begin{proof}
+For a bad hash, after any such deletion the number of ordered colliding pairs of distinct remaining points exceeds $3w^2/m-w\ge2w^2/m$. Start with the bad outcomes. Among at most $w^2$ ordered pairs, some pair collides on at least a $2/m$ fraction of these outcomes. Retain those outcomes and delete both points. Repeat $k$ times, stopping if the retained mass vanishes. The final mass is at least $(2/m)^k$ times the bad probability. The chosen pairs are now fixed and disjoint. Their simultaneous collision probability is $m^{-k}$, proving the assertion.
+\end{proof}
+
+\subsection{The sample}
+Use fresh parameters
+\[
+ \rho=(\tau+\alpha)/2,\quad \sigma=(\rho-\tau)/4,\quad
+ r=2^{\lfloor\rho n\rfloor},\quad a=2^{\lfloor\sigma n\rfloor},\quad
+ k=\lceil 2^{\tau n}\rceil+2 .
+\]
+Fix an integer $s>2/\sigma$. If $U<8sL$, query the whole table. Otherwise take $K$ the largest power of two at most $U/(8sL)$. Then $rK=o(U/n)$ and $2k\le D$ eventually. Sample a hash $h$ as in Lemma~\ref{hash} with independence $2k$ to $rK$ cells, written as group and colour $(j,i)$. Independently choose a uniform colour $f(j)$ for each group. Observe the set
+\[
+ S(h,f)=\{z:h(z)=(j,i)\ \text{with }i=f(j)\}.
+\]
+Use the joint law conditioned on $|S|\le 2D/K$. This conditioning can be done before probing. It retains probability at least half since $\E |S|=D/K$. The worst-case number of queries is at most $32sDL/U$. Accept precisely on consistency with some circuit of size at most $L$. This always accepts YES.
+
+\subsection{Repairing a cover}
+Fix a table $x$ and call a sample good if it is consistent. Suppose its \emph{unconditioned} good probability exceeds $2^{1-k}$. We will construct a circuit of size below $U$. Let $W$ be any residual set of $w\ge rK$ uncovered addresses. Lemma~\ref{pairs} and averaging give a fixed hash satisfying its conclusion for $W$ with a set $G$ of good colour vectors of mass at least $2^{-k}$. Indeed exceptional hashes contribute at most $2^{-k}$ to the probability. This choice may depend on $W$ and $x$.
+
+After the lemma's deletions, discard all cells larger than $M=aw/(rK)$. The number of points lost in this second step is at most $\sum_c u_c^2/M\le3w/a$. Write $w_{ji}$ for the retained cell counts. For uniform $f$ put
+\[
+ Z(f)=\min_{g\in G}\sum_{j:f(j)\ne g(j)}w_{j,f(j)} .
+\]
+Changing one coordinate changes the cost for each fixed $g$ by at most $M$, hence also the minimum. Importantly the charge uses the \emph{original} colour. Charging the entire group would introduce a loss depending on $K$.
+
+We give the concentration calculation. Expose the $r$ coordinates successively and take the differences of conditional means of $Z$. Given the past, each difference has mean zero and absolute value at most $M$, by coupling the same future coordinates. Convexity on $[-M,M]$ bounds its conditional exponential moment at parameter $-\theta$ by $\cosh(\theta M)\le e^{\theta^2 M^2/2}$, the latter by the power series. Iterating and applying Markov's inequality with $\theta=\E Z/(rM^2)$ gives
+\[
+ 2^{-k}\le\Pr[Z=0]\le \exp(-(\E Z)^2/(2rM^2)).
+\]
+Thus $\E Z\le M\sqrt{2rk\ln 2}$.
+
+Shift every coordinate of $f$ by the same colour using bitwise XOR. The $K$ resulting vectors are each uniform and their samples partition all addresses. For some $f$ the sum of their costs is at most $KM\sqrt{2rk\ln 2}$. Replace each vector by a minimizing member of $G$. Every retained point missed after replacement was originally covered by a unique shift whose colour changed in its group. It is therefore included in the corresponding charge. The number still uncovered is at most
+\[
+ 2k+3w/a+KM\sqrt{2rk\ln 2}
+ \le w\left(2k/r+3/a+a\sqrt{2k\ln 2/r}\right)
+ \le w2^{-\sigma n/2}
+\]
+eventually, since the parenthesis is $O(2^{-\sigma n})$. Neither independence of the shifts nor a size cap on the repaired samples is required.
+
+\subsection{Circuit assembly}
+Repeat on the uncovered set, starting from all $D$ points. After at most $s$ rounds fewer than $rK$ remain, since $D2^{-s\sigma n/2}<1$. For each of at most $sK$ repaired samples choose a witnessing circuit. Its membership test evaluates the hash, looks up the colour by direct decoding of the $r$ groups, and compares colours. This costs $O(kn^2+rn+n)=o(L)$ per sample, including all wiring computations. Use three-gate selectors to take the first available witness. For the fallback list the remaining positive points by equality tests and disjoin them. This costs $O(nrK)=o(U)$. The resulting circuit agrees everywhere and costs
+\[
+ sKL+o(U)\le U/8+o(U)<U.
+\]
+Thus on NO the unconditioned good probability is at most $2^{1-k}$. Conditioning costs at most a factor two, giving error at most $2^{2-k}\le 2^{-2^{\tau n}}$. This completes Theorem~\ref{main}.
+
+\section{Scope and verification}
+The upper bound leaves the cost of consistency testing unrestricted. It gives no comparable size bound for a circuit deciding the promise. The proof also uses exponential slack for the hash evaluation and the number of groups. It remains open here how far the ratio law persists for polynomial $L$, and whether one can obtain similar query savings with efficient postprocessing.
+
+\paragraph{Formal verification.}
+The Lean 4 development proves Theorem~\ref{main} for finite laws on trees in \texttt{Query.tight}. Theorem \texttt{Query.four\_costs} bounds the four infima at error $1/4$, including the variant with perfect YES acceptance. Theorems \texttt{Query.ops} and \texttt{Query.zero\_error} cover both rounding conventions of Corollary~\ref{ops} and the zero-error case of Corollary~\ref{direction}, respectively.
+
+Theorem \texttt{Query.adaptive\_lower} proves the adaptive lower bound. For each positive integer $c$ it supplies constants $K,N$ such that for $n\ge N$, $D\le L^c$, $L<U$ and $U^c\le D^{c-1}$, some YES input costs at least $DL/(KU)$ in expectation at error at most $1/4$. Taking $c\ge\max\{1/\alpha,1/(1-\beta)\}$ suffices. The formal proof uses $t=64n$, moment order $n$, $v=2nQ$ and $q=\lfloor n/4\rfloor BQ$. It implements multiplication in a binary basis in $O(n^3)$ gates and counts overflow as acceptance in the capped test. This gives the one direction of comparison needed for expected cost. Theorem \texttt{Query.complementary} verifies the perfect NO rejection bounds, including zero error, with loss at most $D/k$ for each fixed positive integer $k$ and sufficiently large $n$.
+
+Theorem \texttt{Query.uniform\_upper} gives a query cap of at most $512cDL/U$ and error at most $2^{-t}$ when $(t+2)^cD\le L^c$ and $U\le D$, for large $n$. Here $t$ is the target error exponent. The formal construction uses $s=32c$, shrink factor $a'=2^{\lfloor n/(16c)\rfloor}$, and $r\ge(t+2)(8a')^4$. It clips at $\lfloor8a'w/(rK)\rfloor$. A bounded-differences estimate gives $(8a')^2\E Z\le2rM$ for clip level $M$ and density greater than $2^{-(t+2)}$. It suffices to cover positive addresses because the compiler ORs the masked witnesses, which agree on overlaps. For $U\ge4sL$, $K$ is the largest power of two at most $U/(4sL)$. Otherwise the tester reads the table. The \href{https://github.com/jwekavanagh/gap-mcsp-query-complexity/releases/tag/v1.0.0}{verification package} includes a correspondence report and instructions for replay.
+
+
+\paragraph{AI assistance.}
+OpenAI Codex contributed substantially to proof development, literature searches, manuscript drafting, Lean formalization and adversarial checks. The automated reviews do not constitute human peer review.
+
+\input{references}
+\end{document}
+

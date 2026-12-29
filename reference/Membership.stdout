@@ -1,0 +1,2 @@
+'Research.Query.Poly.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.fit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

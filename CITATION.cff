@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the results and the versioned software for the Lean verification."
+type: software
+title: "Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds"
+authors:
+  - family-names: Kavanagh
+    given-names: James W. E.
+version: "1.0.0"
+date-released: "2026-12-29"
+license: Apache-2.0
+repository-code: "https://github.com/jwekavanagh/gap-mcsp-query-complexity"
+url: "https://github.com/jwekavanagh/gap-mcsp-query-complexity/releases/tag/v1.0.0"
+keywords:
+  - query complexity
+  - minimum circuit size problem
+  - randomized decision trees
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds"
+  authors:
+    - family-names: Kavanagh
+      given-names: James W. E.
+  year: 2026
+  license: CC-BY-4.0
+  url: "https://github.com/jwekavanagh/gap-mcsp-query-complexity/releases/download/v1.0.0/Query.pdf"
+  notes: "Preprint, version 1.0.0"

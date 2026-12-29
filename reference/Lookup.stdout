@@ -1,0 +1,2 @@
+'Research.Query.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.packedLookup' depends on axioms: [propext, Classical.choice, Quot.sound]

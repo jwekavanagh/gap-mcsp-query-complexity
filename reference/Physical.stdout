@@ -1,0 +1,3 @@
+'Research.Query.Poly.generateCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

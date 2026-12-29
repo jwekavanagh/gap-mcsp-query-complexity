@@ -1,0 +1,3 @@
+'Research.Query.Poly.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.row_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.key_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]

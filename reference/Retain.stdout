@@ -1,0 +1,3 @@
+'Research.Query.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.draw_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Research.B2.fewSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.hardRowExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.countTables' depends on axioms: [propext, Classical.choice, Quot.sound]

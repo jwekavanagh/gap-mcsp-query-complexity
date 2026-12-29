@@ -1,0 +1,4 @@
+'Research.B2.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.applyGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.sparseCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]

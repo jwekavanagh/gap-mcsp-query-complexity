@@ -1,0 +1,1 @@
+'Research.Query.Poly.Coding.product' depends on axioms: [propext, Classical.choice, Quot.sound]

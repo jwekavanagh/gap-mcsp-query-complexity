@@ -1,0 +1,5 @@
+'Research.ResponseInfo.Probe.forkMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.ResponseInfo.Probe.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Cover.missedRow' does not depend on any axioms
+'Research.Cover.coverRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Cover.assembleRows' depends on axioms: [propext, Quot.sound]

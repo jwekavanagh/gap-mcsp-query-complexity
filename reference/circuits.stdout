@@ -1,0 +1,7 @@
+'Research.B2.Circuit.eval_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.Circuit.cost_specialize' depends on axioms: [propext, Classical.choice]
+'Research.B2.Witness.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.MCSP.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.Circuit.eval_xorOutput' depends on axioms: [propext]
+'Research.B2.Circuit.cost_xorOutput' depends on axioms: [propext]
+'Research.B2.Circuit.bypass_head' depends on axioms: [propext, Classical.choice, Quot.sound]

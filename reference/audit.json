@@ -1,0 +1,577 @@
+{
+  "toolchain": "Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "axioms": {
+    "GapMCSP.Loads.ordered_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GapMCSP.Loads.ordered_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GapMCSP.Loads.ordered_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GapMCSP.Loads.load_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GapQuery.badSeeds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.Circuit.eval_specialize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.Circuit.cost_specialize": [
+      "Classical.choice",
+      "propext"
+    ],
+    "Research.B2.Witness.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.MCSP.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.Circuit.eval_xorOutput": [
+      "propext"
+    ],
+    "Research.B2.Circuit.cost_xorOutput": [
+      "propext"
+    ],
+    "Research.B2.Circuit.bypass_head": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ResponseInfo.Probe.forkMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ResponseInfo.Probe.adaptive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Cover.missedRow": [],
+    "Research.Cover.coverRounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Cover.assembleRows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.fixed_run": [
+      "propext"
+    ],
+    "Research.Query.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.early_reads": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.sampler_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.perfect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.conditioned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.applyGate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.sparseCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.assemble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.rounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.compileCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Directed.repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Directed.discard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.uncap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.fewSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.hardRowExists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.countTables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.Block.thenBlock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.Make.realize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.parallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.packedLookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.bucket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.avg_push": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.uniform_of_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.iid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.eval_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.isolate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.permute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.Coding.product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.addCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.mulCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.horner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.compareCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.rowReady": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.simulate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.avg_bind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.fresh_bucket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.mix_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.hybrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.hidden_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.hidden_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.row_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.row_sums": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.same_bucket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.load_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.overflow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.hidden_early": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.keep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.no_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.finite_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.generateCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.supported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.complementary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.exact_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.perfect_no_worst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.completions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.accepting_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.perfect_no_expected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.zero_expected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.bucket_numerical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.total_penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.resources": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.row_dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.key_dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.BinaryField.exists_field": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.coding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.adaptive_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.adaptive_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.trimmed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.missed_cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.clip_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.small_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.bounded_exp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.membership": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.fit_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.dense_repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.dense_round": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.lower_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.upper_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.exponent_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.capped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.retain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.draw_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.finite_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.Poly.room_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.uniform_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.tight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.four_costs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.rounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.ops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Query.zero_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

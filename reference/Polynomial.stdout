@@ -1,0 +1,4 @@
+'Research.Query.Poly.eval_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.independent' depends on axioms: [propext, Classical.choice, Quot.sound]

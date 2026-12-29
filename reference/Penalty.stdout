@@ -1,0 +1,2 @@
+'Research.Query.Poly.bucket_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.Poly.total_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]

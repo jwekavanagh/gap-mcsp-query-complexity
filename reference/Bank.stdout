@@ -1,0 +1,4 @@
+'Research.B2.Block.thenBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.Make.realize' depends on axioms: [propext, Quot.sound]
+'Research.B2.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.B2.select' depends on axioms: [propext, Classical.choice, Quot.sound]

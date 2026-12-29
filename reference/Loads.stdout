@@ -1,0 +1,4 @@
+'GapMCSP.Loads.ordered_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapMCSP.Loads.ordered_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapMCSP.Loads.ordered_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapMCSP.Loads.load_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

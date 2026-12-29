@@ -1,0 +1,3 @@
+'Research.Query.lower_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.upper_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Query.exponent_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
