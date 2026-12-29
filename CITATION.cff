@@ -16,12 +16,17 @@ keywords:
   - randomized decision trees
   - Lean 4
 preferred-citation:
-  type: unpublished
+  type: article
+  status: preprint
   title: "Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds"
   authors:
     - family-names: Kavanagh
       given-names: James W. E.
   year: 2026
+  date-released: "2026-12-29"
+  publisher:
+    name: alphaXiv
+  notes: "alphaXiv preprint"
   license: CC-BY-4.0
-  url: "https://github.com/jwekavanagh/gap-mcsp-query-complexity/releases/download/v1.0.0/Query.pdf"
-  notes: "Preprint, version 1.0.0"
+  url: "https://www.alphaxiv.org/abs/2612.gap-mcsp-randomized-query-complexity"
+  doi: "10.83249/9en6-ez80"

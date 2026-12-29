@@ -2,7 +2,9 @@
 
 **James W. E. Kavanagh** · Preprint and Lean 4 verification · v1.0.0 · 29 December 2026
 
-[Paper](Query.pdf) · [LaTeX](Query.tex) · [References](references.tex) · [Release](https://github.com/jwekavanagh/gap-mcsp-query-complexity/releases/tag/v1.0.0) · [Proof correspondence](CORRESPONDENCE.md) · [Citation](CITATION.cff)
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.gap-mcsp-randomized-query-complexity) · [DOI: 10.83249/9en6-ez80](https://doi.org/10.83249/9en6-ez80) · [Citation](#citation)
+
+[Paper](Query.pdf) · [LaTeX](Query.tex) · [References](references.tex) · [Release](https://github.com/jwekavanagh/gap-mcsp-query-complexity/releases/tag/v1.0.0) · [Proof correspondence](CORRESPONDENCE.md)
 
 ## How many truth-table bits are needed?
 
@@ -54,8 +56,22 @@ tectonic --keep-logs Query.tex
 
 This replaces the PDF in that copy. Different tool versions or fonts may change its bytes.
 
-## Citation and rights
+## Citation
 
-Cite the preprint for the results and [the tagged release](https://github.com/jwekavanagh/gap-mcsp-query-complexity/releases/tag/v1.0.0) for the software. [CITATION.cff](CITATION.cff) records both.
+Cite the preprint for the mathematical results. For the verification software, see [CITATION.cff](CITATION.cff).
+
+```bibtex
+@misc{kavanagh2026gapmcsp,
+  author = {Kavanagh, James W. E.},
+  title = {{Tight Randomized Query Complexity of Gap-MCSP at Exponential Thresholds}},
+  year = {2026},
+  publisher = {alphaXiv},
+  note = {Preprint},
+  doi = {10.83249/9en6-ez80},
+  url = {https://www.alphaxiv.org/abs/2612.gap-mcsp-randomized-query-complexity}
+}
+```
+
+## Licensing and disclosure
 
 The paper and its TeX sources use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The verification package uses [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. OpenAI Codex contributed to the mathematical development, writing, Lean proofs and checks. The preprint makes no claim of human peer review.
